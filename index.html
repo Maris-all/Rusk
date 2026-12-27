@@ -71,7 +71,7 @@
     <text x="60" y="59" text-anchor="middle" font-size="17" font-weight="bold" fill="#14524f" font-family="PT Sans, Arial">?</text>
   </svg>
   <div>
-    <h1>Тест по русскому языку · 3 класс.</h1>
+    <h1>Тест по русскому языку · 3 класс</h1>
     <p>Виды речи · Текст · Предложение · Типы текстов · Предложения по цели высказывания и по интонации</p>
   </div>
 </div></header>
@@ -766,40 +766,50 @@ function summary(){
 const msg = document.getElementById('msg');
 const TEACHER_EMAIL = 'maris.alex.sem@gmail.com'; // ← впишите сюда свой адрес почты
 
+function sendByForm() {
+  msg.textContent = 'Отправляю…';
+  const frame = document.createElement('iframe');
+  frame.name = 'fs_target';
+  frame.style.display = 'none';
+  document.body.appendChild(frame);
+  const form = document.createElement('form');
+  form.method = 'POST';
+  form.action = 'https://formsubmit.co/' + TEACHER_EMAIL;
+  form.target = 'fs_target';
+  const fields = {
+    '_subject': 'Тест по русскому языку: ' + document.getElementById('name').value + ', ' + document.getElementById('mark').textContent,
+    '_captcha': 'false',
+    '_template': 'table',
+    'Имя': document.getElementById('name').value,
+    'Класс': document.getElementById('klass').value,
+    'E-mail ученика': document.getElementById('stmail').value,
+    'Результат': document.getElementById('mark').textContent + ' (' + document.getElementById('score').textContent + ')',
+    'Подробный разбор': summary()
+  };
+  Object.keys(fields).forEach(k => {
+    const inp = document.createElement('input');
+    inp.type = 'hidden';
+    inp.name = k;
+    inp.value = fields[k];
+    form.appendChild(inp);
+  });
+  document.body.appendChild(form);
+  form.submit();
+  setTimeout(() => { form.remove(); frame.remove(); }, 30000);
+  msg.textContent = 'Результат отправлен. Письмо придёт в течение нескольких минут. Если это первая отправка, сначала придёт письмо-активация: открой его и нажми ссылку внутри. Если письмо не пришло за 5 минут — нажми «Отправить через свою почту».';
+}
+
 document.getElementById('send').addEventListener('click', () => {
   if (TEACHER_EMAIL.includes('example.com')) {
     msg.textContent = 'Учитель ещё не вписал свой адрес в код страницы (строка const TEACHER_EMAIL в самом низу файла).';
     return;
   }
-  msg.textContent = 'Отправляю…';
-  fetch('https://formsubmit.co/ajax/' + TEACHER_EMAIL, {
-    method: 'POST',
-    headers: {'Content-Type':'application/json', 'Accept':'application/json'},
-    body: JSON.stringify({
-      _subject: 'Тест по русскому языку: ' + document.getElementById('name').value +
-        ', ' + document.getElementById('mark').textContent,
-      Имя: document.getElementById('name').value,
-      Класс: document.getElementById('klass').value,
-      'E-mail ученика': document.getElementById('stmail').value,
-      Результат: document.getElementById('mark').textContent + ' (' + document.getElementById('score').textContent + ')',
-      Подробный_разбор: summary()
-    })
-  })
-  .then(r => r.json().then(d => ({ok: r.ok, data: d})).catch(() => ({ok: r.ok, data: {}})))
-  .then(({ok, data}) => {
-    const success = data.success === true || data.success === 'true';
-    if (success) {
-      msg.textContent = 'Готово! Результат ушёл учителю на почту.';
-    } else if (data.message) {
-      msg.textContent = 'Сервер ответил: ' + data.message + ' Попробуй «Отправить через свою почту».';
-    } else {
-      msg.textContent = 'Не удалось отправить (код ' + (ok ? '—' : data.status || 'ошибка') + '). Нажми «Отправить через свою почту».';
-    }
-  })
-  .catch(err => {
-    msg.textContent = 'Нет связи с сервером: ' + (err && err.message ? err.message : 'неизвестная ошибка') +
-      '. Нажми «Отправить через свою почту» — откроется письмо с готовым результатом.';
-  });
+  msg.textContent = 'Проверяю связь с сервером…';
+  fetch('https://formsubmit.co/favicon.ico', {mode: 'no-cors', cache: 'no-store'})
+    .then(() => sendByForm())
+    .catch(() => {
+      msg.textContent = 'Сервер FormSubmit недоступен из вашей сети: мешает блокировщик рекламы, антивирус или сетевой фильтр. Нажми «Отправить через свою почту» — откроется готовое письмо, останется только нажать «Отправить».';
+    });
 });
 
 document.getElementById('mailto').addEventListener('click', () => {
