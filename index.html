@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тест по русскому языку — 3 класс</title>
+<style>
+  :root{
+    --teal:#1f6f6b; --teal-dark:#14524f; --yellow:#f2b705; --cream:#faf6ee;
+    --ink:#2b2b2b; --bad:#b3261e; --good:#1e7d32; --line:#e3dccb;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--ink);
+       font:16px/1.55 "PT Sans", Arial, sans-serif}
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px 60px}
+  header{background:var(--teal);color:#fff;padding:26px 0 20px;margin-bottom:22px}
+  header .wrap{display:flex;gap:18px;align-items:center;padding-bottom:0}
+  header h1{font-size:26px;margin:0 0 6px}
+  header p{margin:0;opacity:.92;font-size:15px}
+  svg.masc{flex:0 0 74px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;
+        padding:18px 20px;margin:14px 0}
+  .who{display:grid;gap:12px;grid-template-columns:1fr 1fr 1.4fr}
+  label{display:block;font-size:14px;color:#5a5245;margin-bottom:4px}
+  input{width:100%;padding:9px 12px;border:1.5px solid var(--line);border-radius:8px;
+        font:inherit;background:#fff}
+  input:focus{outline:2px solid var(--teal);outline-offset:1px}
+  .topic{margin:26px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--yellow);
+         font-size:20px;color:var(--teal-dark)}
+  .q{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
+  .q .num{color:var(--teal);font-weight:bold;font-size:13px;letter-spacing:.4px}
+  .q .text{margin:4px 0 10px;font-size:16.5px}
+  .opt{display:flex;gap:9px;align-items:flex-start;padding:7px 10px;border-radius:8px;cursor:pointer;transition:background .15s}
+  .opt:hover{background:#f4efe2}
+  .opt input{width:auto;margin-top:4px;accent-color:var(--teal)}
+  .q input[type=text]{max-width:420px}
+  .done{display:flex;justify-content:center;margin-top:24px}
+  .btn{background:var(--yellow);color:var(--ink);border:none;border-radius:10px;
+       padding:14px 34px;font:600 17px/1 "PT Sans",Arial,sans-serif;cursor:pointer;
+       box-shadow:0 2px 0 var(--teal-dark);transition:transform .12s, box-shadow .12s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 4px 0 var(--teal-dark)}
+  .btn:active{transform:translateY(0)}
+  .btn:disabled{opacity:.55;cursor:default;transform:none}
+  .btn.sec{background:#fff;border:1.5px solid var(--teal);color:var(--teal-dark);box-shadow:none}
+  #results{display:none}
+  .score{font-size:22px;text-align:center;margin:8px 0 4px}
+  .mark{font-size:44px;text-align:center;font-weight:bold;color:var(--teal)}
+  .rev{border-left:4px solid var(--good)}
+  .rev.bad{border-left-color:var(--bad)}
+  .rev small{display:block;color:#5a5245;margin-top:4px}
+  .rev .ok-ans{color:var(--good);font-weight:bold}
+  .rev .no-ans{color:var(--bad);font-weight:bold}
+  #msg{text-align:center;margin-top:14px;font-size:15px;min-height:22px}
+  .fade{opacity:0;transform:translateY(14px);transition:opacity .5s, transform .5s}
+  .fade.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion: reduce){.fade{opacity:1;transform:none;transition:none}
+    .btn:hover{transform:none}}
+  @media (max-width:620px){.who{grid-template-columns:1fr}}
+  @media print{#finish,#results{display:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <svg class="masc" viewBox="0 0 80 80" aria-hidden="true">
+    <rect x="8" y="12" width="52" height="60" rx="5" fill="#fff"/>
+    <rect x="8" y="12" width="52" height="8" rx="3" fill="#f2b705"/>
+    <line x1="16" y1="30" x2="52" y2="30" stroke="#c8c2b2" stroke-width="3" stroke-linecap="round"/>
+    <line x1="16" y1="40" x2="52" y2="40" stroke="#c8c2b2" stroke-width="3" stroke-linecap="round"/>
+    <line x1="16" y1="50" x2="44" y2="50" stroke="#c8c2b2" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="60" cy="52" r="15" fill="#f2b705"/>
+    <text x="60" y="59" text-anchor="middle" font-size="17" font-weight="bold" fill="#14524f" font-family="PT Sans, Arial">?</text>
+  </svg>
+  <div>
+    <h1>Тест по русскому языку · 3 класс</h1>
+    <p>Виды речи · Текст · Предложение · Типы текстов · Предложения по цели высказывания и по интонации</p>
+  </div>
+</div></header>
+
+<div class="wrap">
+  <div class="card who">
+    <div><label for="name">Имя и фамилия</label><input id="name" autocomplete="off"></div>
+    <div><label for="klass">Класс</label><input id="klass" autocomplete="off"></div>
+    <div><label for="stmail">Твой e-mail (необязательно)</label><input id="stmail" type="email" autocomplete="off"></div>
+  </div>
+
+  <p style="text-align:center;color:#5a5245" id="progress">Отвечено 0 из 50</p>
+  <div id="quiz"></div>
+
+  <div class="done">
+    <button class="btn" id="finish" disabled>Завершить тест и увидеть результат</button>
+  </div>
+  <p style="text-align:center;color:#5a5245;font-size:14px" id="hint">Ответь на все 50 вопросов, чтобы увидеть результат.</p>
+
+  <section id="results" aria-live="polite">
+    <div class="card">
+      <div class="mark" id="mark"></div>
+      <p class="score" id="score"></p>
+      <p id="verdict" style="text-align:center"></p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <button class="btn" id="send">Отправить результат учителю на почту</button>
+        <button class="btn sec" id="mailto">Отправить через свою почту</button>
+      </div>
+      <p id="msg"></p>
+    </div>
+    <h2 style="font-size:19px;color:var(--teal-dark)">Подробный разбор ответов</h2>
+    <div id="review"></div>
+  </section>
+</div>
+
+<script>
+const QUESTIONS = [
+ {
+  "t": "Виды речи",
+  "type": "c",
+  "text": "Сколько видов речи изучают в школе?",
+  "o": [
+   "один",
+   "два: устная и письменная",
+   "три",
+   "четыре"
+  ],
+  "a": 1
+ },
+ {
+  "t": "Виды речи",
+  "type": "c",
+  "text": "Какая речь — это речь, которую мы произносим и слышим?",
+  "o": [
+   "письменная",
+   "устная",
+   "немая"
+  ],
+  "a": 1
+ },
+ {
+  "t": "Виды речи",
+  "type": "c",
+  "text": "Какая речь записана буквами: её пишут и читают?",
+  "o": [
+   "устная",
+   "письменная",
+   "внутренняя"
+  ],
+  "a": 1
+ },
+ {
+  "t": "Виды речи",
+  "type": "c",
+  "text": "Какой вид речи человек осваивает первым?",
+  "o": [
+   "письменную",
+   "устную",
+   "никакой"
+  ],
+  "a": 1
+ },
+ {
+  "t": "Виды речи",
+  "type": "c",
+  "text": "Что относится к устной речи?",
+  "o": [
+   "письмо другу",
+   "разговор по телефону",
+   "чтение книги"
+  ],
+  "a": 1
+ },
+ {
+  "t": "Виды речи",
+  "type": "c",
+  "text": "Что относится к письменной речи?",
+  "o": [
+   "пение песни",
+   "рассказ по памяти",
+   "чтение книги"
+  ],
+  "a": 2
+ },
+ {
+  "t": "Виды речи",
+  "type": "i",
+  "text": "Перечисли через запятую оба вида речи.",
+  "a": [
+   "устная, письменная"
+  ],
+  "alt": [
+   "письменная, устная"
+  ]
+ },
+ {
+  "t": "Виды речи",
+  "type": "c",
+  "text": "«Говори громко, чётко, не спеши» — это требование к какой речи?",
+  "o": [
+   "к письменной",
+   "к устной",
+   "к печатной"
+  ],
+  "a": 1
+ },
+ {
+  "t": "Текст",
+  "type": "c",
+  "text": "Что такое текст?",
+  "o": [
+   "одно слово",
+   "несколько предложений, связанных по смыслу",
+   "набор любых предложений"
+  ],
+  "a": 1
+ },
+ {
+  "t": "Текст",
+  "type": "c",
+  "text": "Что такое заголовок?",
+  "o": [
+   "последнее предложение",
+   "краткое название текста",
+   "первое слово текста"
+  ],
+  "a": 1
+ },
+ {
+  "t": "Текст",
+  "type": "c",
+  "text": "Сколько частей обычно бывает в тексте?",
+  "o": [
+   "одна",
+   "три: вступление, основная часть, концовка",
+   "сколько захочешь"
+  ],
+  "a": 1
+ },
+ {
+  "t": "Текст",
+  "type": "c",
+  "text": "Как называется первая часть текста?",
+  "o": [
+   "концовка",
+   "основная часть",
+   "вступление (начало)"
+  ],
+  "a": 2
+ },
+ {
+  "t": "Текст",
+  "type": "c",
+  "text": "Какими должны быть предложения в тексте?",
+  "o": [
+   "связанными по смыслу",
+   "совсем разными",
+   "одинаковыми"
+  ],
+  "a": 0
+ },
+ {
+  "t": "Текст",
+  "type": "c",
+  "text": "Тема текста — это…",
+  "o": [
+   "то, о чём говорится в тексте",
+   "самая длинная строка",
+   "знаки препинания"
+  ],
+  "a": 0
+ },
+ {
+  "t": "Текст",
+  "type": "c",
+  "text": "Какой заголовок подойдёт к тексту о катании детей на санках зимой?",
+  "o": [
+   "«Весенние цветы»",
+   "«Зимние забавы»",
+   "«Мой велосипед»"
+  ],
+  "a": 1
+ },
+ {
+  "t": "Текст",
+  "type": "c",
+  "text": "Предложения в тексте…",
+  "o": [
+   "нельзя менять местами произвольно",
+   "можно ставить как угодно",
+   "читают только по диагонали"
+  ],
+  "a": 0
+ },
+ {
+  "t": "Предложение",
+  "type": "c",
+  "text": "Что такое предложение?",
+  "o": [
+   "слова, связанные по смыслу и выражающие законченную мысль",
+   "любое слово",
+   "столбик букв"
+  ],
+  "a": 0
+ },
+ {
+  "t": "Предложение",
+  "type": "c",
+  "text": "С какой буквы начинается предложение?",
+  "o": [
+   "с маленькой",
+   "с заглавной (большой)",
+   "с любой"
+  ],
+  "a": 1
+ },
+ {
+  "t": "Предложение",
+  "type": "i",
+  "text": "Какой знак ставится в конце вопросительного предложения? Напиши этот знак.",
+  "a": [
+   "?"
+  ],
+  "alt": [
+   "знак вопроса"
+  ]
+ },
+ {
+  "t": "Предложение",
+  "type": "c",
+  "text": "Найди правильно записанное предложение.",
+  "o": [
+   "наступила осень.",
+   "Наступила осень",
+   "Наступила осень."
+  ],
+  "a": 2
+ },
+ {
+  "t": "Предложение",
+  "type": "c",
+  "text": "Сколько здесь предложений: «Наступила зима. Дети рады снегу.»?",
+  "o": [
+   "одно",
+   "два",
+   "три"
+  ],
+  "a": 1
+ },
+ {
+  "t": "Предложение",
+  "type": "c",
+  "text": "Главные члены предложения — это…",
+  "o": [
+   "прилагательное и наречие",
+   "подлежащее и сказуемое",
+   "точка и запятая"
+  ],
+  "a": 1
+ },
+ {
+  "t": "Предложение",
+  "type": "c",
+  "text": "Что выражает предложение?",
+  "o": [
+   "один звук",
+   "законченную мысль",
+   "заголовок"
+  ],
+  "a": 1
+ },
+ {
+  "t": "Предложение",
+  "type": "i",
+  "text": "Вставь пропущенное слово: «Предложение начинается с ___ буквы».",
+  "a": [
+   "большой"
+  ],
+  "alt": [
+   "заглавной",
+   "прописной"
+  ]
+ },
+ {
+  "t": "Типы текстов",
+  "type": "c",
+  "text": "Какие три типа текста есть в русском языке?",
+  "o": [
+   "сказка, загадка, считалка",
+   "повествование, описание, рассуждение",
+   "проза, стихи, песня"
+  ],
+  "a": 1
+ },
+ {
+  "t": "Типы текстов",
+  "type": "c",
+  "text": "На какой вопрос отвечает текст-повествование?",
+  "o": [
+   "что произошло? что случилось?",
+   "какой предмет?",
+   "почему?"
+  ],
+  "a": 0
+ },
+ {
+  "t": "Типы текстов",
+  "type": "c",
+  "text": "На какой вопрос отвечает текст-описание?",
+  "o": [
+   "что произошло?",
+   "какой предмет?",
+   "когда?"
+  ],
+  "a": 1
+ },
+ {
+  "t": "Типы текстов",
+  "type": "c",
+  "text": "На какой вопрос отвечает текст-рассуждение?",
+  "o": [
+   "почему?",
+   "что случилось?",
+   "какой предмет?"
+  ],
+  "a": 0
+ },
+ {
+  "t": "Типы текстов",
+  "type": "c",
+  "text": "«У берега плавают кувшинки. Листья у них круглые, а цветы нежно-белые и ароматные.» Это…",
+  "o": [
+   "повествование",
+   "описание",
+   "рассуждение"
+  ],
+  "a": 1
+ },
+ {
+  "t": "Типы текстов",
+  "type": "c",
+  "text": "«Сначала я взял лопату, потом слепил большой снежок, затем ещё один.» Это…",
+  "o": [
+   "описание",
+   "рассуждение",
+   "повествование"
+  ],
+  "a": 2
+ },
+ {
+  "t": "Типы текстов",
+  "type": "c",
+  "text": "«Зачем нужен светофор? Он нужен, чтобы пешеходы переходили дорогу безопасно.» Это…",
+  "o": [
+   "рассуждение",
+   "повествование",
+   "описание"
+  ],
+  "a": 0
+ },
+ {
+  "t": "Типы текстов",
+  "type": "i",
+  "text": "Напиши одним словом тип текста, в котором описывается предмет.",
+  "a": [
+   "описание"
+  ]
+ },
+ {
+  "t": "По цели высказывания",
+  "type": "c",
+  "text": "Сколько видов предложений по цели высказывания?",
+  "o": [
+   "два",
+   "три",
+   "пять"
+  ],
+  "a": 1
+ },
+ {
+  "t": "По цели высказывания",
+  "type": "c",
+  "text": "Повествовательное предложение…",
+  "o": [
+   "сообщает о чём-то",
+   "задаёт вопрос",
+   "просит"
+  ],
+  "a": 0
+ },
+ {
+  "t": "По цели высказывания",
+  "type": "c",
+  "text": "Вопросительное предложение…",
+  "o": [
+   "приказывает",
+   "содержит вопрос",
+   "хвалит"
+  ],
+  "a": 1
+ },
+ {
+  "t": "По цели высказывания",
+  "type": "c",
+  "text": "Побудительное предложение…",
+  "o": [
+   "просит, советует или приказывает",
+   "сообщает новость",
+   "молчит"
+  ],
+  "a": 0
+ },
+ {
+  "t": "По цели высказывания",
+  "type": "c",
+  "text": "Определи вид предложения: «Как называется твоя школа?»",
+  "o": [
+   "повествовательное",
+   "вопросительное",
+   "побудительное"
+  ],
+  "a": 1
+ },
+ {
+  "t": "По цели высказывания",
+  "type": "c",
+  "text": "Определи вид предложения: «Полей, пожалуйста, цветы.»",
+  "o": [
+   "побудительное",
+   "повествовательное",
+   "вопросительное"
+  ],
+  "a": 0
+ },
+ {
+  "t": "По цели высказывания",
+  "type": "c",
+  "text": "Определи вид предложения: «В лесу росла высокая сосна.»",
+  "o": [
+   "вопросительное",
+   "побудительное",
+   "повествовательное"
+  ],
+  "a": 2
+ },
+ {
+  "t": "По цели высказывания",
+  "type": "i",
+  "text": "Определи вид предложения: «Который час?»",
+  "a": [
+   "вопросительное"
+  ]
+ },
+ {
+  "t": "По цели высказывания",
+  "type": "c",
+  "text": "Найди побудительное предложение.",
+  "o": [
+   "«Наступил вечер.»",
+   "«Тише, дети!»",
+   "«Что ты читаешь?»"
+  ],
+  "a": 1
+ },
+ {
+  "t": "По интонации",
+  "type": "c",
+  "text": "Сколько видов предложений по интонации?",
+  "o": [
+   "два: восклицательные и невосклицательные",
+   "три",
+   "десять"
+  ],
+  "a": 0
+ },
+ {
+  "t": "По интонации",
+  "type": "c",
+  "text": "Какой знак стоит в конце восклицательного предложения?",
+  "o": [
+   "точка",
+   "вопросительный знак",
+   "восклицательный знак"
+  ],
+  "a": 2
+ },
+ {
+  "t": "По интонации",
+  "type": "c",
+  "text": "Восклицательное предложение произносится…",
+  "o": [
+   "шёпотом",
+   "с сильным чувством",
+   "наскучив"
+  ],
+  "a": 1
+ },
+ {
+  "t": "По интонации",
+  "type": "c",
+  "text": "Невосклицательное предложение произносится…",
+  "o": [
+   "спокойно",
+   "с криком",
+   "со смехом"
+  ],
+  "a": 0
+ },
+ {
+  "t": "По интонации",
+  "type": "c",
+  "text": "«Какая чудесная погода!» — это предложение…",
+  "o": [
+   "невосклицательное",
+   "восклицательное",
+   "без знаков"
+  ],
+  "a": 1
+ },
+ {
+  "t": "По интонации",
+  "type": "i",
+  "text": "Определи предложение по интонации: «Скоро каникулы!»",
+  "a": [
+   "восклицательное"
+  ]
+ },
+ {
+  "t": "По интонации",
+  "type": "c",
+  "text": "«Закрой окно.» — это предложение…",
+  "o": [
+   "побудительное невосклицательное",
+   "вопросительное восклицательное",
+   "повествовательное восклицательное"
+  ],
+  "a": 0
+ },
+ {
+  "t": "По интонации",
+  "type": "c",
+  "text": "Найди невосклицательное предложение.",
+  "o": [
+   "«Ура, победа!»",
+   "«Как красиво!»",
+   "«Наступила ночь.»"
+  ],
+  "a": 2
+ },
+ {
+  "t": "По интонации",
+  "type": "i",
+  "text": "Может ли вопросительное предложение быть восклицательным? Напиши «да» или «нет».",
+  "a": [
+   "да"
+  ]
+ }
+];
+const quizEl = document.getElementById('quiz');
+const topics = [];
+QUESTIONS.forEach((q,i)=>{ if(!topics.includes(q.t)) topics.push(q.t); });
+
+function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+let html = '';
+topics.forEach(t => {
+  html += '<h2 class="topic">' + esc(t) + '</h2>';
+  QUESTIONS.forEach((q,i) => {
+    if(q.t !== t) return;
+    html += '<div class="q fade"><span class="num">Вопрос ' + (i+1) + '</span><p class="text">' + esc(q.text) + '</p>';
+    if(q.type === 'c'){
+      q.o.forEach((opt,j) => {
+        html += '<label class="opt"><input type="radio" name="q' + i + '" value="' + j + '">' + esc(opt) + '</label>';
+      });
+    } else {
+      html += '<input type="text" name="q' + i + '" id="q' + i + '" autocomplete="off">';
+    }
+    html += '</div>';
+  });
+});
+quizEl.innerHTML = html;
+
+const finish = document.getElementById('finish');
+const hint = document.getElementById('hint');
+const progress = document.getElementById('progress');
+
+function answered(){
+  let n = 0;
+  QUESTIONS.forEach((q,i) => {
+    if(q.type === 'c'){ if(quizEl.querySelector('input[name=q'+i+']:checked')) n++; }
+    else { if(document.getElementById('q'+i).value.trim()) n++; }
+  });
+  return n;
+}
+quizEl.addEventListener('change', upd);
+quizEl.addEventListener('input', upd);
+function upd(){
+  const n = answered();
+  progress.textContent = 'Отвечено ' + n + ' из 50';
+  finish.disabled = n < QUESTIONS.length;
+  hint.textContent = finish.disabled ? 'Осталось ответить на ' + (50-n) + ' вопрос(ов).' : 'Всё готово!';
+}
+
+function norm(s){
+  return s.toLowerCase().replace(/[.,!?;:"«»()]/g,' ').replace(/\s+/g,' ').trim();
+}
+function isRight(q, given){
+  if(q.type === 'c') return given === q.a;
+  const g = norm(given);
+  if(q.alt){
+    const all = [q.a[0]].concat(q.alt);
+    return all.some(x => g === norm(x) || (norm(x).includes(',') && norm(x).split(',').every(p => g.includes(norm(p)))));
+  }
+  return g === norm(q.a[0]);
+}
+function rightText(q){
+  return q.type === 'c' ? q.o[q.a] : q.a[0];
+}
+
+const resEl = document.getElementById('results');
+let answeredAll = [];
+
+finish.addEventListener('click', () => {
+  if(answered() < QUESTIONS.length) return;
+  answeredAll = QUESTIONS.map((q,i) => {
+    if(q.type === 'c'){
+      const r = quizEl.querySelector('input[name=q'+i+']:checked');
+      return r ? +r.value : null;
+    }
+    return document.getElementById('q'+i).value.trim();
+  });
+  const score = QUESTIONS.filter((q,i) => isRight(q, answeredAll[i])).length;
+  const pct = Math.round(score / QUESTIONS.length * 100);
+  document.getElementById('mark').textContent = score + ' / 50';
+  document.getElementById('score').textContent = pct + '% правильных ответов';
+  document.getElementById('verdict').textContent =
+    pct >= 90 ? 'Отлично! Термины освоены на пять с плюсом.' :
+    pct >= 70 ? 'Хорошо! Осталось повторить пару тем.' :
+    pct >= 50 ? 'Неплохо, но стоит вернуться к правилам.' :
+                'Правила надо повторить — впереди всё получится.';
+  let rev = '';
+  QUESTIONS.forEach((q,i) => {
+    const good = isRight(q, answeredAll[i]);
+    const given = answeredAll[i] === null || answeredAll[i] === '' ?
+      (q.type === 'c' ? 'нет ответа' : 'нет ответа') :
+      (q.type === 'c' ? q.o[answeredAll[i]] : answeredAll[i]);
+    rev += '<div class="q rev' + (good ? '' : ' bad') + '"><span class="num">Вопрос ' + (i+1) + ' · ' + esc(q.t) +
+      '</span><p class="text">' + esc(q.text) + '</p>' +
+      '<small>Твой ответ: <span class="' + (good ? 'ok-ans' : 'no-ans') + '">' + esc(given) + '</span></small>' +
+      (good ? '' : '<small>Правильный ответ: <span class="ok-ans">' + esc(rightText(q)) + '</span></small>') +
+      '</div>';
+  });
+  document.getElementById('review').innerHTML = rev;
+  resEl.style.display = 'block';
+  resEl.scrollIntoView({behavior:'smooth'});
+});
+
+function summary(){
+  const lines = ['Тест по русскому языку, 3 класс',
+    'Имя: ' + document.getElementById('name').value + ', класс: ' + document.getElementById('klass').value,
+    'Результат: ' + document.getElementById('mark').textContent + ' (' + document.getElementById('score').textContent + ')', ''];
+  QUESTIONS.forEach((q,i) => {
+    const good = isRight(q, answeredAll[i]);
+    const given = (answeredAll[i] === null || answeredAll[i] === '') ? 'нет ответа' :
+      (q.type === 'c' ? q.o[answeredAll[i]] : answeredAll[i]);
+    lines.push((good ? 'ВЕРНО' : 'ОШИБКА') + ' | ' + (i+1) + '. ' + q.text.replace(/\n/g,' ') +
+      ' | ответ: ' + given + (good ? '' : ' | правильно: ' + rightText(q)));
+  });
+  return lines.join('\n');
+}
+
+const msg = document.getElementById('msg');
+const TEACHER_EMAIL = 'terss-lalala@yandex.ru';
+
+document.getElementById('send').addEventListener('click', () => {
+  msg.textContent = 'Отправляю…';
+  fetch('https://formsubmit.co/ajax/' + TEACHER_EMAIL, {
+    method: 'POST',
+    headers: {'Content-Type':'application/json', 'Accept':'application/json'},
+    body: JSON.stringify({
+      _subject: 'Тест по русскому языку: ' + document.getElementById('name').value +
+        ', ' + document.getElementById('mark').textContent,
+      Имя: document.getElementById('name').value,
+      Класс: document.getElementById('klass').value,
+      'E-mail ученика': document.getElementById('stmail').value,
+      Результат: document.getElementById('mark').textContent + ' (' + document.getElementById('score').textContent + ')',
+      Подробный_разбор: summary()
+    })
+  }).then(r => {
+    msg.textContent = r.ok ? 'Готово! Результат ушёл учителю на почту.' : 'Не удалось отправить. Нажми «Отправить через свою почту».';
+  }).catch(() => {
+    msg.textContent = 'Нет связи с сервером. Нажми «Отправить через свою почту» — откроется письмо с готовым результатом.';
+  });
+});
+
+document.getElementById('mailto').addEventListener('click', () => {
+  location.href = 'mailto:' + TEACHER_EMAIL + '?subject=' +
+    encodeURIComponent('Тест по русскому языку: ' + document.getElementById('name').value + ', ' + document.getElementById('mark').textContent) +
+    '&body=' + encodeURIComponent(summary());
+});
+
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+}), {threshold:.05});
+document.querySelectorAll('.fade').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
